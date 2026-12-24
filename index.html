@@ -1,106 +1,88 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ARPZ TWEAKS | PC Optimisation</title>
+<meta name="description" content="ARPZ TWEAKS — Windows optimisation and gaming performance tools.">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:#090909;color:#f5f5f5;font-family:Arial,sans-serif}
-nav{height:75px;padding:0 8%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #252525}
-.logo{font-size:23px;font-weight:900;letter-spacing:1px}
-.logo span{color:#ff852b}
-nav a{color:#aaa;text-decoration:none;margin-left:25px;font-size:14px}
-nav a:hover{color:#ff852b}
-.hero{text-align:center;padding:110px 20px 100px}
-.tag{color:#ff852b;font-size:12px;letter-spacing:3px;font-weight:bold}
-h1{font-size:clamp(42px,7vw,76px);font-weight:900;margin:25px 0 15px;letter-spacing:-3px}
-h1 span{color:#ff852b}
-.hero p{color:#999;max-width:520px;margin:0 auto;line-height:1.7;font-size:15px}
-.buttons{margin-top:35px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
-.btn{padding:15px 25px;border-radius:5px;text-decoration:none;font-weight:bold;font-size:14px}
-.primary{background:#ff852b;color:#111}
-.secondary{border:1px solid #383838;color:white}
-.primary:hover{background:#ff9c50}
-section{padding:75px 8%;border-top:1px solid #202020}
-.section-title{text-align:center;font-size:30px;margin-bottom:12px}
-.section-sub{text-align:center;color:#888;margin-bottom:40px;font-size:14px}
-.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:17px}
-.feature{background:#111;border:1px solid #282828;padding:27px;border-radius:7px}
-.feature h3{font-size:17px;margin-bottom:12px}
-.feature p{color:#888;font-size:13px;line-height:1.7}
-.number{color:#ff852b;font-size:12px;font-weight:bold;margin-bottom:20px}
-.download{text-align:center;background:#101010;border:1px solid #292929;border-radius:9px;padding:55px 20px}
-.download h2{font-size:30px;margin-bottom:12px}
-.download p{color:#999;margin-bottom:25px;font-size:14px}
-footer{text-align:center;padding:30px;color:#666;font-size:12px;border-top:1px solid #222}
+html{scroll-behavior:smooth}
+body{background:#090909;color:#f5f5f5;font-family:Arial,Helvetica,sans-serif}
+header{height:76px;border-bottom:1px solid #242424;display:flex;align-items:center;justify-content:space-between;padding:0 8%;position:sticky;top:0;background:#090909;z-index:10}
+.logo{font-size:22px;font-weight:900;letter-spacing:1px}.logo span{color:#ff762e}
+nav{display:flex;gap:30px}nav a{color:#aaa;text-decoration:none;font-size:14px}nav a:hover{color:#ff762e}
+.hero{min-height:650px;display:flex;flex-direction:column;justify-content:center;padding:90px 12%;background:radial-gradient(ellipse at 75% 45%,#251208 0%,#090909 55%)}
+.tag{color:#ff762e;font-size:12px;font-weight:bold;letter-spacing:3px;margin-bottom:25px}
+h1{font-size:clamp(48px,8vw,88px);line-height:1.02;font-weight:900;letter-spacing:-4px;max-width:850px}
+h1 span{color:#ff762e}
+.hero p{color:#aaa;max-width:550px;line-height:1.8;margin:28px 0 35px;font-size:16px}
+.buttons{display:flex;gap:14px;flex-wrap:wrap}
+.btn{padding:15px 25px;background:#ff762e;color:#111;text-decoration:none;font-size:13px;font-weight:900;border-radius:4px}
+.btn.secondary{background:transparent;border:1px solid #444;color:white}
+.btn:hover{filter:brightness(1.15)}
+section{padding:90px 12%}
+.section-tag{color:#ff762e;font-size:11px;font-weight:bold;letter-spacing:3px;margin-bottom:15px}
+h2{font-size:38px;letter-spacing:-1px;margin-bottom:15px}
+.intro{color:#999;line-height:1.7;max-width:600px;margin-bottom:40px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.feature{background:#141414;border:1px solid #262626;padding:30px;border-radius:5px;min-height:190px}
+.feature .number{color:#ff762e;font-weight:bold;font-size:12px}
+.feature h3{margin:22px 0 12px;font-size:18px}
+.feature p{color:#999;line-height:1.7;font-size:14px}
+.download{background:#131313;border-top:1px solid #282828;border-bottom:1px solid #282828;text-align:center}
+.download p{color:#999;margin:15px auto 30px;max-width:550px;line-height:1.7}
+.download .btn{display:inline-block}
+.status{font-size:12px;color:#ff762e;margin-top:22px}
+footer{padding:30px 8%;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:#777;font-size:12px}
+footer span{color:#ff762e}
+@media(max-width:750px){header{padding:0 5%}nav{gap:12px}nav a{font-size:12px}.hero{padding:80px 7%}section{padding:70px 7%}.grid{grid-template-columns:1fr}h1{letter-spacing:-2px}h2{font-size:30px}}
 </style>
 </head>
 <body>
-
-<nav>
+<header>
 <div class="logo">ARPZ <span>TWEAKS</span></div>
-<div>
+<nav>
+<a href="#home">Home</a>
 <a href="#features">Features</a>
-<a href="#about">About</a>
 <a href="#download">Download</a>
-</div>
 </nav>
-
-<header class="hero">
-<div class="tag">PC PERFORMANCE SOFTWARE</div>
-<h1>GET MORE FROM<br>YOUR <span>PC.</span></h1>
-<p>A Windows optimisation platform built for gamers. Discover performance tools, system tweaks and Fortnite optimisation in one place.</p>
-<div class="buttons">
-<a href="#download" class="btn primary">DOWNLOAD ARPZ</a>
-<a href="#features" class="btn secondary">EXPLORE FEATURES</a>
-</div>
 </header>
 
+<main>
+<div class="hero" id="home">
+<div class="tag">PC PERFORMANCE. SIMPLIFIED.</div>
+<h1>GET MORE FROM<br>YOUR <span>PC.</span></h1>
+<p>Take control of your Windows setup. Explore practical PC optimisation tools and gaming-focused settings, all in one place.</p>
+<div class="buttons">
+<a class="btn" href="#download">GET ARPZ TWEAKS</a>
+<a class="btn secondary" href="#features">EXPLORE FEATURES</a>
+</div>
+</div>
+
 <section id="features">
-<h2 class="section-title">WHAT WE OFFER</h2>
-<p class="section-sub">Everything you need in one optimisation platform.</p>
-<div class="features">
-<div class="feature">
-<div class="number">01 / SYSTEM</div>
-<h3>Windows Optimisation</h3>
-<p>Performance-focused Windows settings and system configuration tools.</p>
-</div>
-<div class="feature">
-<div class="number">02 / GAMING</div>
-<h3>Fortnite Tweaks</h3>
-<p>Gaming-focused configuration options designed for Fortnite players.</p>
-</div>
-<div class="feature">
-<div class="number">03 / MONITOR</div>
-<h3>Hardware Monitor</h3>
-<p>View your CPU, GPU, RAM and system information.</p>
-</div>
-<div class="feature">
-<div class="number">04 / CONTROL</div>
-<h3>Restore Centre</h3>
-<p>Back up supported settings and reverse changes when needed.</p>
-</div>
+<div class="section-tag">WHAT WE OFFER</div>
+<h2>BUILT FOR YOUR PC.</h2>
+<p class="intro">A simple toolkit designed to help you manage your Windows experience and gaming setup.</p>
+<div class="grid">
+<div class="feature"><div class="number">01 / WINDOWS</div><h3>Windows Optimisation</h3><p>Explore useful Windows settings and take control of your PC configuration.</p></div>
+<div class="feature"><div class="number">02 / GAMING</div><h3>Gaming Tweaks</h3><p>Find gaming-related settings and practical configuration tips.</p></div>
+<div class="feature"><div class="number">03 / SYSTEM</div><h3>System Information</h3><p>Understand your hardware and check important PC information.</p></div>
 </div>
 </section>
 
-<section id="about">
-<h2 class="section-title">BUILT FOR PERFORMANCE.</h2>
-<p class="section-sub">Simple tools. Real Windows changes. No fake promises.</p>
-</section>
-
-<section id="download">
-<div class="download">
+<section class="download" id="download">
+<div class="section-tag">GET STARTED</div>
 <h2>READY TO OPTIMISE?</h2>
-<p>ARPZ TWEAKS for Windows. Our application is currently in development.</p>
-<a href="https://github.com/" class="btn primary">COMING SOON</a>
-</div>
+<p>ARPZ TWEAKS for Windows is currently in development. The installer will appear here when the first release is ready.</p>
+<a class="btn secondary" href="#home">BACK TO TOP</a>
+<div class="status">● WINDOWS APP — IN DEVELOPMENT</div>
 </section>
+</main>
 
 <footer>
-© 2026 ARPZ TWEAKS. All rights reserved.
+<div>© 2026 <span>ARPZ TWEAKS</span>. All rights reserved.</div>
+<div>Independent PC optimisation project.</div>
 </footer>
-
 </body>
 </html>
